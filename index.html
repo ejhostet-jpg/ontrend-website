@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Trend — Stay in the Know</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F4;
+    --white: #FFFFFF;
+    --coral: #E8A598;
+    --coral-light: #F2D4CE;
+    --coral-deep: #D4796A;
+    --charcoal: #1C1C1E;
+    --gray: #6B6B6B;
+    --gray-light: #D9D4CF;
+    --border: #EDE8E3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(250,247,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-mark::after {
+    content: '';
+    width: 14px; height: 14px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-text span {
+    color: var(--coral-deep);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.25s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--coral-deep);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(232,165,152,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 80%, rgba(232,165,152,0.12) 0%, transparent 60%);
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px 6px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag-dot {
+    width: 8px; height: 8px;
+    background: var(--coral);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--charcoal);
+    animation: fadeUp 0.8s 0.1s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--coral-deep);
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    max-width: 580px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--gray);
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--white);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+
+  .btn-primary:hover {
+    background: var(--coral-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,121,106,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1.5px solid var(--charcoal);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--charcoal);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 72px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--gray-light);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    background: var(--charcoal);
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .ticker {
+    display: flex;
+    width: max-content;
+    animation: ticker 28s linear infinite;
+    gap: 0;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 32px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .ticker-dot {
+    width: 5px; height: 5px;
+    background: var(--coral);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 60px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 1.5px;
+    background: var(--coral-deep);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--charcoal);
+    margin-bottom: 20px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--coral-deep);
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .about-hosts {
+    margin-top: 40px;
+  }
+
+  .hosts-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 16px;
+  }
+
+  .host-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .host-chip {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    transition: all 0.2s;
+  }
+
+  .host-chip:hover {
+    background: var(--coral-light);
+    border-color: var(--coral);
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: var(--coral-light);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .about-badge {
+    display: inline-block;
+    background: var(--charcoal);
+    color: var(--white);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--charcoal);
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-source {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .topic-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--white);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+  }
+
+  .topic-emoji { font-size: 16px; }
+
+  /* EPISODES */
+  #episodes {
+    background: var(--cream);
+    max-width: 100%;
+  }
+
+  .episodes-header {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .episodes-list {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .episode-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .episode-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--coral);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .episode-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    border-color: var(--coral-light);
+  }
+
+  .episode-card:hover::before { opacity: 1; }
+
+  .ep-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--coral-deep);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .ep-icon {
+    width: 52px; height: 52px;
+    background: var(--cream);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .episode-card:hover .ep-icon { background: var(--coral-light); }
+
+  .ep-content { flex: 1; }
+
+  .ep-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+
+  .ep-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  .ep-tag {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  /* LISTEN */
+  #listen {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+
+  .listen-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .listen-inner .section-label { color: var(--coral); }
+  .listen-inner .section-label::before { background: var(--coral); }
+  .listen-inner .section-title { color: var(--white); }
+
+  .listen-platforms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .platform-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+
+  .platform-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--coral);
+    transform: translateY(-4px);
+  }
+
+  .platform-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .platform-icon.rebel { background: rgba(232,165,152,0.2); }
+  .platform-icon.spotify { background: rgba(30,215,96,0.15); }
+  .platform-icon.apple { background: rgba(250,180,62,0.15); }
+
+  .platform-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .platform-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  .platform-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--coral);
+    letter-spacing: 0.3px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--white);
+  }
+
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: all 0.25s;
+  }
+
+  .social-link:hover {
+    background: var(--coral-light);
+    border-color: var(--coral);
+    transform: translateX(6px);
+  }
+
+  .social-icon {
+    width: 44px; height: 44px;
+    background: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .social-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .social-info span {
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .contact-visual {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 52px 44px;
+    text-align: center;
+  }
+
+  .big-logo {
+    width: 80px; height: 80px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+
+  .big-logo::after {
+    content: '';
+    width: 30px; height: 30px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+
+  .big-logo-rings {
+    position: absolute;
+    inset: -8px;
+    border: 1.5px solid rgba(232,165,152,0.4);
+    border-radius: 50%;
+    animation: ringPulse 2.5s ease infinite;
+  }
+
+  .big-logo-rings-2 {
+    position: absolute;
+    inset: -18px;
+    border: 1px solid rgba(232,165,152,0.2);
+    border-radius: 50%;
+    animation: ringPulse 2.5s 0.5s ease infinite;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.05); }
+  }
+
+  .contact-big-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+
+  .contact-big-tag {
+    font-size: 14px;
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  .rebel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.5px;
+  }
+
+  .rebel-dot {
+    width: 8px; height: 8px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 48px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .footer-logo-mark {
+    width: 30px; height: 30px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-logo-mark::after {
+    content: '';
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--coral); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .about-grid,
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .listen-platforms { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; justify-content: center; }
+    footer { flex-direction: column; text-align: center; }
+    .episodes-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .episode-card { flex-wrap: wrap; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-mark"></div>
+    <span class="logo-text">On <em>Trend</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#episodes">Episodes</a></li>
+    <li><a href="#listen">Listen</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span>
+    Rebel Radio · University of Mississippi
+  </div>
+  <h1 class="hero-headline">Stay in<br>the <em>know.</em></h1>
+  <p class="hero-sub">Welcome to On Trend — a podcast created by college students, for anyone who wants to stay up to date with what's happening right now. From pop culture and social media trends to sports, events, and lifestyle topics, we cover it all.</p>
+  <div class="hero-actions">
+    <a href="#listen" class="btn-primary">▶&nbsp; Listen Now</a>
+    <a href="#episodes" class="btn-secondary">Browse Episodes</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Episodes</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Hosts</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Trends</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-inner">
+      <div class="ticker-item"><span class="ticker-dot"></span>Pop Culture</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Social Media Trends</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Sports</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Viral Moments</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Travel & Lifestyle</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Oxford Events</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Food & Dining</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Winter Olympics</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Influencer Drama</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Rebel Radio</div>
+    </div>
+    <div class="ticker-inner">
+      <div class="ticker-item"><span class="ticker-dot"></span>Pop Culture</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Social Media Trends</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Sports</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Viral Moments</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Travel & Lifestyle</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Oxford Events</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Food & Dining</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Winter Olympics</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Influencer Drama</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Rebel Radio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-content">
+      <div class="section-label">About the Show</div>
+      <h2 class="section-title">Made by students.<br>Built for <em>everyone.</em></h2>
+      <p>On Trend is a student-led podcast produced through Rebel Radio at the University of Mississippi. We focus on breaking down current trends in an informative and relatable way — keeping listeners informed while sharing fresh perspectives.</p>
+      <p>Whether you're a college student, a pop culture enthusiast, or just someone who wants to stay in the loop, On Trend has something for you.</p>
+      <div class="about-hosts">
+        <div class="hosts-label">Your Hosts</div>
+        <div class="host-chips">
+          <div class="host-chip">Ella Hostetler</div>
+          <div class="host-chip">Georgia Tartintino</div>
+          <div class="host-chip">Garrett Grant</div>
+          <div class="host-chip">Alex Lehn</div>
+          <div class="host-chip">Mckenzie Sterle</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-badge">Rebel Radio · Ole Miss</div>
+        <div class="about-quote">"If it's trending, you'll hear about it here."</div>
+        <div class="about-source">— On Trend Podcast</div>
+        <div class="topics-grid">
+          <div class="topic-pill"><span class="topic-emoji">🎬</span> Pop Culture</div>
+          <div class="topic-pill"><span class="topic-emoji">📱</span> Social Media</div>
+          <div class="topic-pill"><span class="topic-emoji">🏆</span> Sports</div>
+          <div class="topic-pill"><span class="topic-emoji">✈️</span> Travel</div>
+          <div class="topic-pill"><span class="topic-emoji">🍽️</span> Food & Dining</div>
+          <div class="topic-pill"><span class="topic-emoji">🎵</span> Culture</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section id="episodes">
+  <div class="episodes-header">
+    <div>
+      <div class="section-label">Episodes</div>
+      <h2 class="section-title">Latest on <em>Air</em></h2>
+    </div>
+  </div>
+  <div class="episodes-list">
+    <div class="episode-card">
+      <div class="ep-number">EP 01</div>
+      <div class="ep-icon">🏔️</div>
+      <div class="ep-content">
+        <div class="ep-title">Winter Olympics 2026</div>
+        <div class="ep-desc">A deep dive into events, scoring systems, standout athlete performances, and the key storylines defining this year's Games.</div>
+      </div>
+      <div class="ep-tag">Sports</div>
+    </div>
+    <div class="episode-card">
+      <div class="ep-number">EP 02</div>
+      <div class="ep-icon">✈️</div>
+      <div class="ep-content">
+        <div class="ep-title">Travel & Spring Break Trends</div>
+        <div class="ep-desc">From beach getaways to international trips — where students are heading this spring break and what's trending right now.</div>
+      </div>
+      <div class="ep-tag">Lifestyle</div>
+    </div>
+    <div class="episode-card">
+      <div class="ep-number">EP 03</div>
+      <div class="ep-icon">📱</div>
+      <div class="ep-content">
+        <div class="ep-title">Social Media Trends</div>
+        <div class="ep-desc">Breaking down the trending videos, viral outfit aesthetics, and the audio clips taking over every For You page.</div>
+      </div>
+      <div class="ep-tag">Social Media</div>
+    </div>
+    <div class="episode-card">
+      <div class="ep-number">EP 04</div>
+      <div class="ep-icon">🔥</div>
+      <div class="ep-content">
+        <div class="ep-title">Social Media Drama</div>
+        <div class="ep-desc">The influencer feuds, brand rivalries, and online beef you need to know about — recapped and analyzed.</div>
+      </div>
+      <div class="ep-tag">Drama</div>
+    </div>
+    <div class="episode-card">
+      <div class="ep-number">EP 05</div>
+      <div class="ep-icon">🎪</div>
+      <div class="ep-content">
+        <div class="ep-title">Double Decker Festival</div>
+        <div class="ep-desc">Everything that went down in Oxford — from incredible food vendors and live music to pop-ups, local art, and the festival energy.</div>
+      </div>
+      <div class="ep-tag">Events</div>
+    </div>
+    <div class="episode-card">
+      <div class="ep-number">EP 06</div>
+      <div class="ep-icon">🍽️</div>
+      <div class="ep-content">
+        <div class="ep-title">Restaurants & Trends</div>
+        <div class="ep-desc">Casual vs. upscale, underrated gems vs. overhyped spots — the definitive food and dining conversation you didn't know you needed.</div>
+      </div>
+      <div class="ep-tag">Food</div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section id="listen">
+  <div class="listen-inner">
+    <div class="section-label">Listen Now</div>
+    <h2 class="section-title">Catch every <em>episode.</em></h2>
+    <div class="listen-platforms">
+      <a href="https://rebelradio.org" target="_blank" class="platform-card">
+        <div class="platform-icon rebel">📻</div>
+        <div class="platform-name">Rebel Radio</div>
+        <div class="platform-sub">Our home. Stream On Trend live and on-demand at the University of Mississippi's student radio station.</div>
+        <div class="platform-cta">Listen on Rebel Radio →</div>
+      </a>
+      <div class="platform-card">
+        <div class="platform-icon spotify">🎧</div>
+        <div class="platform-name">Spotify</div>
+        <div class="platform-sub">Find us on Spotify and subscribe for new episodes delivered straight to your library.</div>
+        <div class="platform-cta">Coming Soon →</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon apple">🎙️</div>
+        <div class="platform-name">Apple Podcasts</div>
+        <div class="platform-sub">Subscribe on Apple Podcasts and never miss a trend — available wherever you listen.</div>
+        <div class="platform-cta">Coming Soon →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-label">Follow Along</div>
+      <h2 class="section-title">Stay in the <em>loop.</em></h2>
+      <p>Follow us on social media for clips, behind-the-scenes moments, trending topics, and updates on new episodes. We're always in the conversation.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/ontrendpodcast" target="_blank" class="social-link">
+          <div class="social-icon">📸</div>
+          <div class="social-info">
+            <strong>Instagram</strong>
+            <span>@ontrendpodcast</span>
+          </div>
+          <span style="margin-left:auto; color: var(--coral-deep); font-size: 18px;">→</span>
+        </a>
+        <a href="https://tiktok.com/@ontrendpodcast" target="_blank" class="social-link">
+          <div class="social-icon">🎵</div>
+          <div class="social-info">
+            <strong>TikTok</strong>
+            <span>@ontrendpodcast</span>
+          </div>
+          <span style="margin-left:auto; color: var(--coral-deep); font-size: 18px;">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-visual">
+      <div class="big-logo">
+        <div class="big-logo-rings"></div>
+        <div class="big-logo-rings-2"></div>
+      </div>
+      <div class="contact-big-name">On Trend</div>
+      <div class="contact-big-tag">Stay in the know.</div>
+      <div class="rebel-badge">
+        <div class="rebel-dot"></div>
+        Rebel Radio · Ole Miss
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">
+    <div class="footer-logo-mark"></div>
+    <span class="footer-name">On Trend</span>
+  </a>
+  <span class="footer-copy">© 2026 On Trend · Rebel Radio · University of Mississippi</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#listen">Listen</a>
+    <a href="#contact">Follow</a>
+  </div>
+</footer>
+
+</body>
+</html>
